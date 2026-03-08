@@ -1,0 +1,23 @@
+[
+    {
+        "id": "SC-2025-01",
+        "url": "https://elibrary.judiciary.gov.ph/thebookshelf/docmonth/Jan/2025/1",
+        "month": "January",
+        "year": 2025,
+        "priority": "low"
+    },
+    {
+        "id": "SC-2025-02",
+        "url": "https://elibrary.judiciary.gov.ph/thebookshelf/docmonth/Feb/2025/1",
+        "month": "February",
+        "year": 2025,
+        "priority": "medium"
+    },
+    {
+        "id": "SC-2025-03",
+        "url": "https://elibrary.judiciary.gov.ph/thebookshelf/docmonth/Mar/2025/1",
+        "month": "March",
+        "year": 2025,
+        "priority": "high"
+    }
+]

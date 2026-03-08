@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7
+    ports:
+      - "${REDIS_PORT}:6379"
+
+  db:
+    image: mongo:6
+    ports:
+      - "${MONGO_PORT}:27017"
+    volumes:
+      - mongodata:/data/db
+
+  publisher1:
+    build:
+      context: .
+      dockerfile: publisher1/Dockerfile
+    depends_on:
+      - redis
+    environment:
+      REDIS_HOST: ${REDIS_HOST}
+      QUEUE_LINKS: ${QUEUE_LINKS}
+      SOURCES_FILE: ${SOURCES_FILE}
+    volumes:
+      - ./sources.json:/data/sources.json:ro
+
+  consumer1:
+    build:
+      context: .
+      dockerfile: consumer1/Dockerfile
+    depends_on:
+      - redis
+    environment:
+      REDIS_HOST: ${REDIS_HOST}
+      QUEUE_LINKS: ${QUEUE_LINKS}
+      QUEUE_PAYLOADS: ${QUEUE_PAYLOADS}
+
+  consumer2:
+    build:
+      context: .
+      dockerfile: consumer2/Dockerfile
+    depends_on:
+      - redis
+      - db
+    environment:
+      REDIS_HOST: ${REDIS_HOST}
+      QUEUE_PAYLOADS: ${QUEUE_PAYLOADS}
+      MONGO_URI: ${MONGO_URI}
+
+volumes:
+  mongodata:
